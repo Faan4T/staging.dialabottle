@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -6,10 +7,18 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Quick-start development settings - unsuitable for production
 SECRET_KEY = 'django-insecure-9salay%g9z+74hnjo0s=q^449#5i3bj%+hd6=hn$28yqs7_!z$'
-DEBUG = True
+DEBUG = False
 
-# Add your domain/IP when deploying
-ALLOWED_HOSTS = []
+
+ALLOWED_HOSTS = ["*"]
+URLS = "https://staging-dialabottle.onrender.com"
+CSRF_TRUSTED_ORIGINS = [
+    "https://staging-dialabottle.onrender.com",
+]
+CORS_ALLOWED_ORIGINS = [
+    "https://staging-dialabottle.onrender.com",
+]
+
 
 
 # Application definition
@@ -20,14 +29,16 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-
-    # Local apps
+     # Local apps
     'shop',
+    'whitenoise.runserver_nostatic',
+    'corsheaders'   
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # Enable WhiteNoise for static files
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -82,15 +93,31 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files (CSS, JavaScript, Images)
+# # Static files (CSS, JavaScript, Images)
+# STATIC_URL = '/static/'
+
+# # Tell Django where to find static files at project level
+# STATICFILES_DIRS = [BASE_DIR / "static"]
+
+# # Media files (for uploaded images, if needed)
+# MEDIA_URL = '/media/'
+# MEDIA_ROOT = BASE_DIR / "media"
+
+
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
 STATIC_URL = '/static/'
 
-# Tell Django where to find static files at project level
-STATICFILES_DIRS = [BASE_DIR / "static"]
-
-# Media files (for uploaded images, if needed)
 MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / "media"
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+# Add these new lines
+STATICFILES_DIRS = (
+    os.path.join(BASE_DIR, 'static'),
+)
+
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+
+
 
 
 # Default primary key field type
