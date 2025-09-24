@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Order Now | Dial A Bottle{% endblock %}
+
+{% block main_class %}w-100{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/order.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="order-hero text-white text-center d-flex align-items-center justify-content-center">
+  <div class="overlay"></div>
+  <div class="content position-relative">
+    <h1 class="display-4 fw-bold">Place Your Order</h1>
+    <p class="lead">Quick, Easy & Reliable Liquor and Smokes Delivery in Calgary</p>
+  </div>
+</section>
+
+<!-- Order Form Section -->
+<section class="order-form-section py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card shadow-lg border-0">
+          <div class="card-body p-4">
+
+            <h2 class="mb-4 text-center"  style="color: #c4956d;">Cheers to Your Choice</h2>
+
+            <form method="post" action="">
+              {% csrf_token %}
+
+              <!-- Name -->
+              <div class="mb-3">
+                <label for="name" class="form-label fw-semibold">Full Name</label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="Enter your full name" required>
+              </div>
+
+              <!-- Phone -->
+              <div class="mb-3">
+                <label for="phone" class="form-label fw-semibold">Phone Number</label>
+                <input type="tel" id="phone" name="phone" class="form-control" placeholder="+1 (___) ___-____" required>
+              </div>
+
+              <!-- Address -->
+              <div class="mb-3">
+                <label for="address" class="form-label fw-semibold">Delivery Address</label>
+                <textarea id="address" name="address" class="form-control" rows="2" placeholder="Enter delivery address" required></textarea>
+              </div>
+
+              <!-- Product Dropdown -->
+              <div class="mb-3">
+                <label for="product" class="form-label fw-semibold">Select Product</label>
+                <select id="product" name="product" class="form-select" required>
+                  <option value="">-- Choose a product --</option>
+                </select>
+              </div>
+
+              <!-- Variant Dropdown -->
+              <div class="mb-3">
+                <label for="variant" class="form-label fw-semibold">Select Variant</label>
+                <select id="variant" name="variant" class="form-select" required>
+                  <option value="">-- Select product first --</option>
+                </select>
+              </div>
+
+              <!-- Message -->
+              <div class="mb-3">
+                <label for="notes" class="form-label fw-semibold">Special Notes (Optional)</label>
+                <textarea id="notes" name="notes" class="form-control" rows="2" placeholder="e.g. Ring the bell twice"></textarea>
+              </div>
+
+              <!-- Payment Info -->
+              <div class="payment-info mt-4 text-center">
+                <h5 class="fw-bold">Payment Options</h5>
+                <p class="mb-0">
+                  We accept <span class="highlight">Visa, MasterCard, AMEX, Interac, Apple Pay, e-transfer, and cash.</span><br>
+                  Making liquor delivery in Calgary as seamless as possible.
+                </p>
+              </div>
+
+              <!-- Submit -->
+              <div class="text-center mt-4">
+                <button type="submit" class="btn btn-accent px-5 py-2">Submit Order</button>
+              </div>
+
+              <!-- Success Message -->
+              {% if messages %}
+                {% for message in messages %}
+                  <div class="alert alert-success text-center" style="margin-top: 20px;">{{ message }}</div>
+                {% endfor %}
+              {% endif %}
+
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Dynamic Dropdown Script -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const productSelect = document.getElementById("product");
+  const variantSelect = document.getElementById("variant");
+
+  // products from Django (JSON dumped in the view)
+  const productVariants = JSON.parse('{{ products|escapejs }}');
+
+  // preselected product from Django
+  const preselected = "{{ preselected|default:'' }}";
+
+  // ✅ Fill product dropdown on page load
+  Object.keys(productVariants).forEach(key => {
+    const option = document.createElement("option");
+    option.value = key;
+    option.textContent = key.charAt(0).toUpperCase() + key.slice(1);
+    if (preselected && preselected === key) {
+      option.selected = true;
+    }
+    productSelect.appendChild(option);
+  });
+
+  // ✅ Function to populate variants
+  function loadVariants(selected) {
+    variantSelect.innerHTML = '<option value="">-- Select variant --</option>';
+    if (productVariants[selected]) {
+      productVariants[selected].forEach(item => {
+        const option = document.createElement("option");
+        option.value = `${item.name} (${item.size})`;
+        option.textContent = `${item.name} - ${item.size}`;
+        variantSelect.appendChild(option);
+      });
+    }
+  }
+
+  // ✅ Load variants if product already preselected
+  if (preselected && productVariants[preselected]) {
+    loadVariants(preselected);
+  }
+
+  // ✅ Populate variants when product changes
+  productSelect.addEventListener("change", function () {
+    loadVariants(this.value);
+  });
+});
+</script>
+
+{% endblock %}

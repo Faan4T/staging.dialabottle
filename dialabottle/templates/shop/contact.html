@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+{% endblock %}
+
+{% block main_class %}w-100{% endblock %}
+
+{% block content %}
+<!-- ===== CONTACT HERO ===== -->
+<section class="contact-hero d-flex align-items-center">
+  <div class="container hero-content">
+    <h1 style="color: #c4956d;">Contact Us</h1>
+    <p class="lead" style="color: #fff">We’re here to help you 24/7 with fast & reliable service.</p>
+  </div>
+</section>
+
+<!-- ===== CONTACT INTRO ===== -->
+<section class="contact-intro">
+  <div class="container">
+    <h2>Get in Touch</h2>
+    <p>
+      Getting in touch with <strong>Dial a Bottle Calgary</strong> is easy. You can call us directly for instant orders, email us for support, or use our online form to place a quick order. We are based in Calgary and serve the entire city with pride.
+    </p>
+    <p>
+      Whether it’s <strong>liquor delivery Calgary</strong> or <strong>smokes delivery Calgary</strong>, we are always just one call away. Choose Dial a Bottle Calgary and let us deliver convenience straight to your door.
+    </p>
+  </div>
+</section>
+
+<!-- ===== CONTACT INFO + MAP ===== -->
+<section class="contact-section py-5">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      
+      <!-- Left: Contact Info -->
+      <div class="col-12 col-lg-5">
+        <div class="contact-info">
+          <div class="contact-card shadow-sm">
+            <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h5>Location</h5>
+              <p>123 Calgary Street, AB T2X 1A1</p>
+            </div>
+          </div>
+          <div class="contact-card shadow-sm">
+            <div class="icon"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <h5>Phone</h5>
+              <p><a href="tel:+15878398384">+1 (587) 839-8384</a></p>
+            </div>
+          </div>
+          <div class="contact-card shadow-sm">
+            <div class="icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h5>Email</h5>
+              <p><a href="mailto:Info@dialabottleyyc.ca">Info@dialabottleyyc.ca</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Map -->
+      <div class="col-12 col-lg-7">
+        <div class="map-wrapper">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d252372.12884601953!2d-114.31571332746053!3d51.0272884421628!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x537170032d4b7fcd%3A0x364e7bb54097d6!2sCalgary%2C%20AB%2C%20Canada!5e0!3m2!1sen!2sca!4v1695609188905!5m2!1sen!2sca" 
+            width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
